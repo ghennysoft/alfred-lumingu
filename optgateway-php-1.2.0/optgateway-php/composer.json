@@ -1,0 +1,16 @@
+{
+  "name": "enywork/optgateway",
+  "description": "SDK PHP officiel d'OPTGateway, la passerelle de paiement d'ENYWORK (mobile money, illicocash, carte)",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["paiement", "mobile money", "rdc", "mpesa", "orange money", "airtel money", "illicocash", "flexpay"],
+  "authors": [{ "name": "ENYWORK SARL" }],
+  "require": {
+    "php": ">=7.4",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": { "Enywork\\OPTGateway\\": "src/" }
+  }
+}

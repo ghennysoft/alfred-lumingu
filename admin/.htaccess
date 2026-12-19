@@ -1,0 +1,7 @@
+# Désactiver l'affichage du contenu du dossier
+Options -Indexes
+
+# Bloquer les fichiers cachés et les fichiers sensibles
+<FilesMatch "(^\.|\.sql$|\.md$|\.ini$|\.log$|\.bak$|\.old$|\.zip$)">
+    Require all denied
+</FilesMatch>

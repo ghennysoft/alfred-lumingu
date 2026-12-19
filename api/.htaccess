@@ -1,0 +1,10 @@
+# Désactiver l'affichage du contenu des dossiers
+Options -Indexes
+
+# Définir la page d'accueil
+DirectoryIndex index.php
+
+# Bloquer l'accès aux fichiers cachés et sensibles
+<FilesMatch "(^\.|\.sql$|\.md$|\.example\.php$|\.ini$|\.log$|\.bak$|\.old$|\.dist$|\.zip$)">
+    Require all denied
+</FilesMatch>

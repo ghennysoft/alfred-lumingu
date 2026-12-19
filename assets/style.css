@@ -1,0 +1,872 @@
+/* =========================================================
+   SITE PERSONNEL DE LUMINGU ALFRED
+   Design : bleu profond, bleu ciel, blanc et doré
+   Responsive : ordinateur, tablette et téléphone
+   ========================================================= */
+
+/* 1. VARIABLES ET BASE */
+
+:root {
+    --bleu-profond: #102b4e;
+    --bleu: #1d4775;
+    --bleu-ciel: #eaf4fc;
+    --bleu-clair: #f4f8fc;
+    --dore: #c49a45;
+    --dore-clair: #e4c783;
+    --blanc: #ffffff;
+    --texte: #263648;
+    --texte-secondaire: #687789;
+    --bordure: #e2e9f0;
+    --fond: #ffffff;
+    --ombre: 0 12px 35px rgba(16, 43, 78, 0.08);
+    --rayon: 14px;
+    --largeur: 1160px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--texte);
+    background: var(--fond);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--dore-clair);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: var(--blanc);
+    background: var(--bleu);
+}
+
+/* 2. TYPOGRAPHIE */
+
+h1,
+h2,
+h3,
+h4 {
+    margin-top: 0;
+    color: var(--bleu-profond);
+    font-family: "Playfair Display", Georgia, serif;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+h2 {
+    margin-bottom: 22px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+p {
+    margin-top: 0;
+}
+
+.muted {
+    color: var(--texte-secondaire);
+}
+
+.small-note {
+    color: var(--texte-secondaire);
+    font-size: 0.88rem;
+}
+
+.eyebrow {
+    margin-bottom: 14px;
+    color: var(--dore);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* 3. STRUCTURE GÉNÉRALE */
+
+.section {
+    width: min(var(--largeur), calc(100% - 48px));
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+main {
+    min-height: 60vh;
+}
+
+/* 4. BARRE DE NAVIGATION */
+
+.topbar {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 82px;
+    padding: 12px max(24px, calc((100% - var(--largeur)) / 2));
+    border-bottom: 1px solid var(--bordure);
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--bleu-profond);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.brand b {
+    color: var(--dore);
+}
+
+.brand small {
+    display: block;
+    color: var(--texte-secondaire);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.brand-mark {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--blanc);
+    background: var(--bleu-profond);
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.topbar nav a {
+    color: var(--bleu-profond);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.topbar nav a:hover {
+    color: var(--dore);
+}
+
+/* 5. BOUTONS ET LIENS */
+
+.button {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 23px;
+    border: 1px solid var(--bleu-profond);
+    border-radius: 7px;
+    color: var(--blanc);
+    background: var(--bleu-profond);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--bleu);
+    background: var(--bleu);
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.text-link {
+    color: var(--bleu);
+    font-weight: 700;
+}
+
+.text-link:hover {
+    color: var(--dore);
+}
+
+/* 6. SECTION ACCUEIL */
+
+.hero {
+    display: grid;
+    min-height: 580px;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.hero-content h1 {
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    color: var(--dore);
+}
+
+.hero-text {
+    max-width: 600px;
+    color: var(--texte-secondaire);
+    font-size: 1.15rem;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 25px;
+    margin-top: 32px;
+}
+
+.hero-visual {
+    display: flex;
+    min-height: 390px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(145deg, var(--bleu-ciel), #d5e8f8);
+    box-shadow: var(--ombre);
+}
+
+.hero-visual > img {
+    width: 100%;
+    height: 430px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* 7. COUVERTURES ET VISUELS */
+
+.cover-placeholder {
+    display: flex;
+    width: 78%;
+    min-height: 330px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border: 7px solid rgba(255, 255, 255, 0.25);
+    color: var(--blanc);
+    background: linear-gradient(145deg, #173d69, #0c2340);
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(16, 43, 78, 0.2);
+}
+
+.cover-placeholder small {
+    margin-bottom: 35px;
+    color: var(--dore-clair);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+}
+
+.cover-placeholder strong {
+    color: var(--blanc);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    line-height: 1.3;
+}
+
+.cover-placeholder i {
+    margin-top: 35px;
+    color: var(--dore-clair);
+    font-size: 0.7rem;
+    font-style: normal;
+    letter-spacing: 1.5px;
+}
+
+/* 8. BIOGRAPHIE */
+
+#biographie {
+    border-top: 1px solid var(--bordure);
+}
+
+.bio-text {
+    max-width: 850px;
+    color: var(--texte);
+    font-size: 1.06rem;
+    line-height: 1.95;
+}
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.bio-card {
+    padding: 30px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--bleu-clair);
+    line-height: 1.8;
+}
+
+.bio-card h3 {
+    margin-bottom: 15px;
+}
+
+/* 9. LIBRAIRIE ET LIVRES */
+
+.books-section {
+    max-width: none;
+    padding-right: max(24px, calc((100% - var(--largeur)) / 2));
+    padding-left: max(24px, calc((100% - var(--largeur)) / 2));
+    background: var(--bleu-clair);
+}
+
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.book-card {
+    overflow: hidden;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: 0 5px 20px rgba(16, 43, 78, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre);
+}
+
+.book-cover-link {
+    display: flex;
+    min-height: 290px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 22px;
+    background: #e6f0f8;
+}
+
+.book-cover-link img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+}
+
+.book-cover-link .cover-placeholder {
+    width: 75%;
+    min-height: 250px;
+    padding: 20px;
+}
+
+.book-cover-link .cover-placeholder small {
+    margin-bottom: 20px;
+}
+
+.book-cover-link .cover-placeholder i {
+    margin-top: 20px;
+}
+
+.book-info {
+    padding: 25px;
+}
+
+.book-info h3 {
+    margin-bottom: 10px;
+}
+
+.book-info h3 a:hover {
+    color: var(--dore);
+}
+
+.book-info p {
+    color: var(--texte-secondaire);
+    font-size: 0.9rem;
+}
+
+.book-price {
+    margin: 18px 0;
+    color: var(--bleu-profond);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+/* 10. PAGE DÉTAIL D'UN LIVRE */
+
+.detail {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.8fr) 1.2fr;
+    align-items: start;
+    gap: 65px;
+}
+
+.detail-cover {
+    display: flex;
+    min-height: 430px;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border-radius: var(--rayon);
+    background: var(--bleu-ciel);
+}
+
+.detail-cover img {
+    max-height: 440px;
+    object-fit: contain;
+}
+
+.detail-cover .cover-placeholder {
+    width: 90%;
+}
+
+.detail-price {
+    margin: 28px 0;
+    color: var(--bleu-profond);
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.book-description {
+    margin-top: 25px;
+    line-height: 1.9;
+}
+
+/* 11. CONTACT */
+
+.contact-section {
+    border-top: 1px solid var(--bordure);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.contact-card {
+    padding: 25px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+}
+
+.contact-card h3 {
+    margin-bottom: 10px;
+    color: #172536;
+}
+
+.contact-card p,
+.contact-card a {
+    overflow-wrap: anywhere;
+}
+
+.contact-card a {
+    color: var(--dore);
+    font-weight: 700;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
+/* 12. PIED DE PAGE */
+
+footer {
+    display: flex;
+    min-height: 100px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px max(24px, calc((100% - var(--largeur)) / 2));
+    color: #dce8f5;
+    background: var(--bleu-profond);
+    font-size: 0.88rem;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer a {
+    color: var(--dore-clair);
+    font-weight: 700;
+}
+
+footer a:hover {
+    color: var(--blanc);
+}
+
+/* 13. ADMINISTRATION */
+
+.admin-bg {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 30px 20px;
+    background: linear-gradient(145deg, #eaf4fc, #ffffff);
+}
+
+.login-card {
+    width: min(100%, 460px);
+    padding: 40px;
+    border: 1px solid var(--bordure);
+    border-radius: 18px;
+    background: var(--blanc);
+    box-shadow: var(--ombre);
+}
+
+.login-card h1 {
+    margin-bottom: 15px;
+    font-size: 2.3rem;
+}
+
+.login-card .text-link {
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+.login-card label {
+    display: block;
+    margin-top: 20px;
+    color: var(--bleu-profond);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.login-card input {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 8px;
+    padding: 11px 13px;
+    border: 1px solid var(--bordure);
+    border-radius: 7px;
+    background: #fbfdff;
+}
+
+.login-card input:focus {
+    border-color: var(--bleu);
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 28px;
+}
+
+.admin-main {
+    min-height: 70vh;
+}
+
+.admin-panel {
+    margin-top: 28px;
+    padding: 30px;
+    border: 1px solid var(--bordure);
+    border-radius: var(--rayon);
+    background: var(--blanc);
+    box-shadow: 0 5px 20px rgba(16, 43, 78, 0.04);
+}
+
+.admin-panel h2 {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.admin-stats .admin-panel {
+    margin-top: 0;
+}
+
+.admin-stats h2 {
+    margin: 10px 0;
+    color: var(--dore);
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 2rem;
+}
+
+.admin-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* 14. TABLEAUX */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--bordure);
+    vertical-align: top;
+}
+
+th {
+    color: var(--bleu-profond);
+    background: var(--bleu-clair);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+td {
+    font-size: 0.9rem;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+td small {
+    color: var(--texte-secondaire);
+}
+
+/* 15. ALERTES */
+
+.alert {
+    padding: 13px 16px;
+    border: 1px solid #efcaca;
+    border-radius: 7px;
+    color: #8d2525;
+    background: #fff2f2;
+    font-size: 0.9rem;
+}
+
+/* 16. RESPONSIVE : TABLETTES */
+
+@media (max-width: 850px) {
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px 22px;
+    }
+
+    .topbar nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px 22px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 30px;
+    }
+
+    .hero-visual {
+        min-height: 320px;
+    }
+
+    .hero-visual > img {
+        height: 350px;
+    }
+
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail {
+        gap: 30px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 17. RESPONSIVE : TÉLÉPHONES */
+
+@media (max-width: 540px) {
+
+    html {
+        scroll-padding-top: 130px;
+    }
+
+    .section {
+        width: calc(100% - 36px);
+        padding-top: 58px;
+        padding-bottom: 58px;
+    }
+
+    .topbar {
+        position: relative;
+        padding: 15px 18px;
+    }
+
+    .topbar nav {
+        gap: 12px 18px;
+    }
+
+    .topbar nav a {
+        font-size: 0.82rem;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-top: 55px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+    }
+
+    .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .hero-visual > img {
+        height: 330px;
+    }
+
+    .bio-grid,
+    .books-grid,
+    .contact-grid,
+    .detail {
+        grid-template-columns: 1fr;
+    }
+
+    .books-section {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .book-cover-link {
+        min-height: 260px;
+    }
+
+    .book-cover-link img {
+        height: 250px;
+    }
+
+    .detail-cover {
+        min-height: 330px;
+    }
+
+    .login-card {
+        padding: 27px 22px;
+    }
+
+    .admin-panel {
+        padding: 20px;
+    }
+
+    .admin-menu {
+        flex-direction: column;
+    }
+
+    .admin-menu .button {
+        width: 100%;
+    }
+
+    footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 25px 20px;
+    }
+
+    .cover-placeholder {
+        width: 85%;
+        min-height: 270px;
+        padding: 20px;
+    }
+}
+
+/* 18. ACCESSIBILITÉ : RÉDUCTION DES ANIMATIONS */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
