@@ -1,67 +1,66 @@
-
 <?php
 declare(strict_types=1);
 
 /*
 |--------------------------------------------------------------------------
-| CONFIGURATION DU SITE LUMINGU ALFRED - VERCEL
+| CHARGEMENT DE LA CONFIGURATION PRIVÉE
 |--------------------------------------------------------------------------
 */
 
-function lireConfiguration(string $nom): string
-{
-    $valeur = getenv($nom);
+$fichierConfiguration = dirname(__DIR__, 3)
+    . DIRECTORY_SEPARATOR
+    . 'secure'
+    . DIRECTORY_SEPARATOR
+    . 'lumingu_config.php';
 
-    if ($valeur === false || trim($valeur) === '') {
-        error_log('Configuration manquante : ' . $nom);
+if (!is_file($fichierConfiguration)) {
+    error_log('Configuration privée introuvable.');
+    http_response_code(500);
+    exit('Configuration du site indisponible.');
+}
 
+require_once $fichierConfiguration;
+
+/*
+|--------------------------------------------------------------------------
+| VÉRIFICATION DES PARAMÈTRES
+|--------------------------------------------------------------------------
+*/
+
+$constantesRequises = [
+    'DB_HOST',
+    'DB_NAME',
+    'DB_USER',
+    'DB_PASS',
+    'BOOKS_STORAGE_PATH'
+];
+
+foreach ($constantesRequises as $constante) {
+    if (!defined($constante)) {
+        error_log('Paramètre de configuration manquant : ' . $constante);
         http_response_code(500);
-        exit('Configuration du site indisponible.');
+        exit('Configuration du site incomplète.');
     }
-
-    return trim($valeur);
 }
 
 /*
 |--------------------------------------------------------------------------
-| CONFIGURATION MYSQL
+| VÉRIFICATION DU CHEMIN PRIVÉ
 |--------------------------------------------------------------------------
+| On vérifie uniquement que le chemin est renseigné.
+| L'accessibilité réelle sera contrôlée par le module PDF.
 */
 
-define('DB_HOST', lireConfiguration('DB_HOST'));
-define('DB_NAME', lireConfiguration('DB_NAME'));
-define('DB_USER', lireConfiguration('DB_USER'));
-define('DB_PASS', lireConfiguration('DB_PASS'));
-
+if (trim((string) BOOKS_STORAGE_PATH) === '') {
+    error_log('Chemin privé des livres non configuré.');
+    http_response_code(500);
+    exit('Chemin de stockage des livres non configuré.');
+}
 /*
 |--------------------------------------------------------------------------
-| STOCKAGE DES LIVRES
+| CONFIGURATION OPTGATEWAY - MODE TEST
 |--------------------------------------------------------------------------
 */
 
-define(
-    'BOOKS_STORAGE_PATH',
-    lireConfiguration('BOOKS_STORAGE_PATH')
-);
-
-/*
-|--------------------------------------------------------------------------
-| CONFIGURATION OPTGATEWAY
-|--------------------------------------------------------------------------
-*/
-
-define(
-    'OPTGATEWAY_KEY',
-    lireConfiguration('OPTGATEWAY_KEY')
-);
-
-/*
-|--------------------------------------------------------------------------
-| URL DU SITE
-|--------------------------------------------------------------------------
-*/
-
-define('SITE_URL', rtrim(
-    lireConfiguration('SITE_URL'),
-    '/'
-));
+define('OPTGATEWAY_KEY', 'sk_test_WrVOkWN9G46lUYsAZ2Y9Ugl2dXUFLPLv');
+define('SITE_URL', 'https://roommates-brook-beef-prevention.trycloudflare.com/Alfred%20LUMINGU%20site');
